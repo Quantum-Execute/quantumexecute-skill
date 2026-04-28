@@ -1,0 +1,4 @@
+qe-connector
+requests
+pandas
+openpyxl
