@@ -1,8 +1,9 @@
 ---
 name: quantumexecute
-version: 1.0.0
+version: 1.0.1
 description: QuantumExecute (QE) unified skill for AI-driven cryptocurrency algorithmic trading across Binance, OKX, LTP, Deribit, Hyperliquid, and other supported exchanges, providing smart order splitting, execution algorithms for quantitative institutions and large orders, exchange account balance and position visibility, order lifecycle management, strategy customization, plug-and-play workflows, and TCA/reporting via scripts under `scripts/`.
-license: MIT
+license: MIT-0
+metadata: {"openclaw":{"requires":{"env":["QE_API_KEY","QE_API_SECRET"],"bins":["python3"]},"primaryEnv":"QE_API_KEY","homepage":"https://www.quantumexecute.com/"}}
 ---
 
 # QuantumExecute (QE) Unified Skill
@@ -104,6 +105,14 @@ Generate TCA analysis for recent completed orders.
 - Optional local output folder:
   - `QE_WORKSPACE` for generated reports.
 - New users must register at QuantumExecute, bind exchange API keys, whitelist the IPs shown in the QuantumExecute UI, then create a QuantumExecute platform API key.
+
+## Capability and Credential Declaration
+
+- This is a crypto execution/trading integration with authenticated read and write access through QuantumExecute APIs.
+- Authenticated scripts can read exchange bindings, balances, positions, orders, fills, and TCA data.
+- Order scripts can create, update, and cancel orders on exchange accounts bound to the QuantumExecute account.
+- `QE_API_KEY` and `QE_API_SECRET` are required high-privilege credentials. Use restricted QuantumExecute keys, exchange API IP whitelisting, minimal exchange permissions, and audit logs where available.
+- `QE_BASE_URL` is optional and should only point to trusted QuantumExecute endpoints. `QE_WORKSPACE` is optional and controls local report output.
 
 ## Capability Routing
 
