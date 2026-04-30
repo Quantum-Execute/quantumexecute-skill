@@ -131,7 +131,7 @@ Notes:
 
 ### Paired Order CLI Wrapper
 
-Use `create_paired_order.py` only when the user explicitly wants a paired order. It creates two master orders concurrently. Do not ask the user to choose paired-order tolerance or strict-bound parameters; this wrapper hard-codes them for both legs.
+Use `create_paired_order.py` only when the user explicitly wants a paired order. It creates two master orders concurrently. If either leg fails, the script attempts to cancel any successfully created leg and exits non-zero. Do not ask the user to choose paired-order tolerance or strict-bound parameters; this wrapper hard-codes them for both legs.
 
 Fixed internal parameters for both legs:
 
@@ -217,6 +217,8 @@ Use `update_master_order.py` and `cancel_master_order.py` only after explicit us
 1. Use `create_paired_order.py` for paired execution.
 2. Do not simulate paired flow by running `create_master_order.py` twice.
 3. Return both order IDs explicitly.
+4. If one paired leg fails, report the rollback result for any successfully created leg.
+5. If rollback cancellation fails or a successful leg result has no `masterOrderId`, stop and require manual review.
 
 ## Cancellation Rules (P0)
 

@@ -1,7 +1,7 @@
 ---
 name: crypto-algo-execution
 version: 1.0.1
-description: "Crypto Algo Execution & TCA by QuantumExecute (QE): institutional-grade crypto algorithmic execution across Binance, OKX, LTP, Deribit, Hyperliquid, and other supported exchanges, with TWAP/VWAP/POV workflows that adapt to liquidity and volatility, reduce slippage and implicit trading costs, manage large orders, monitor balances and positions, control order lifecycles, and generate TCA/reporting via scripts under `scripts/`."
+description: "Crypto Algo Execution & TCA by QuantumExecute (QE): crypto algorithmic execution workflows across Binance, OKX, LTP, Deribit, Hyperliquid, and other supported exchanges, with TWAP/VWAP/POV tools designed to adapt to liquidity and volatility, manage large orders, monitor balances and positions, control order lifecycles, and generate TCA/reporting via scripts under `scripts/`."
 license: MIT-0
 metadata: {"openclaw":{"requires":{"env":["QE_API_KEY","QE_API_SECRET"],"bins":["python3"]},"primaryEnv":"QE_API_KEY","homepage":"https://www.quantumexecute.com/"}}
 ---
@@ -10,7 +10,7 @@ metadata: {"openclaw":{"requires":{"env":["QE_API_KEY","QE_API_SECRET"],"bins":[
 
 QuantumExecute is abbreviated as QE. This is a single install skill for QuantumExecute cryptocurrency execution workflows across Binance, OKX, LTP, Deribit, Hyperliquid, and other supported exchanges.
 
-QuantumExecute provides institutional-grade execution algorithms for quantitative teams and large-order crypto trading. QE's TWAP, VWAP, and POV execution workflows adapt to market liquidity and volatility to improve execution timing, reduce implicit trading costs, and help keep large-order slippage controlled.
+QuantumExecute provides execution algorithms for quantitative teams and large-order crypto trading. QE's TWAP, VWAP, and POV workflows are designed to adapt to market liquidity and volatility, improve execution timing, and help users review trading costs through TCA.
 
 This skill exposes practical QE workflows for smart order splitting, plug-and-play exchange connectivity, customizable TWAP/VWAP/POV execution, order lifecycle management, balance/position visibility, and TCA/reporting.
 
@@ -19,7 +19,7 @@ Use script outputs as the only source of truth.
 ## Features
 
 - Multi-exchange crypto execution workflows for Binance, OKX, LTP, Deribit, Hyperliquid, and other supported exchanges.
-- Institutional execution support for quantitative teams and large-order trading.
+- Execution support for quantitative teams and large-order trading.
 - Smart order splitting and algorithmic execution workflows for liquidity-aware TWAP/VWAP/POV-style orders.
 - Plug-and-play account discovery, market data checks, order lifecycle management, and fill queries.
 - Balance, margin, and position visibility across spot, margin, perpetual, futures, and options where supported by scripts.
@@ -129,7 +129,7 @@ Generate TCA analysis for recent completed orders.
 - Authenticated scripts can read exchange bindings, balances, positions, orders, fills, and TCA data.
 - Order scripts can create, update, and cancel orders on exchange accounts bound to the QuantumExecute account.
 - `QE_API_KEY` and `QE_API_SECRET` are required high-privilege credentials. Use restricted QuantumExecute keys, exchange API IP whitelisting, minimal exchange permissions, and audit logs where available.
-- `QE_BASE_URL` is optional and should only point to trusted QuantumExecute endpoints. `QE_WORKSPACE` is optional and controls local report output.
+- `QE_WORKSPACE` is optional and controls local report output. This skill connects through the default QuantumExecute client endpoint only.
 
 ## Capability Routing
 

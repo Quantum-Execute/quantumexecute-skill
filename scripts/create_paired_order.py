@@ -11,6 +11,37 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 def create_order(client, params):
     return client.create_master_order(**params)
 
+
+def extract_master_order_id(result):
+    if not isinstance(result, dict):
+        return None
+    for key in ("masterOrderId", "master_order_id", "id", "orderId"):
+        value = result.get(key)
+        if value:
+            return value
+    for key in ("data", "result", "order"):
+        value = result.get(key)
+        if isinstance(value, dict):
+            nested = extract_master_order_id(value)
+            if nested:
+                return nested
+    return None
+
+
+def cancel_created_order(client, master_order_id):
+    try:
+        return client.cancel_master_order(
+            masterOrderId=master_order_id,
+            reason="paired order rollback: other leg failed",
+        )
+    except Exception as exc:
+        return {
+            "success": False,
+            "masterOrderId": master_order_id,
+            "error": str(exc),
+            "manualActionRequired": True,
+        }
+
 def main():
     parser = argparse.ArgumentParser(description="Create paired orders")
     parser.add_argument("--strategy-type", type=str, default="TWAP_1")
@@ -116,6 +147,26 @@ def main():
                     results[order_type] = future.result()
                 except Exception as e:
                     results[order_type] = {"error": str(e)}
+
+        has_failure = any(isinstance(value, dict) and value.get("error") for value in results.values())
+        if has_failure:
+            rollback = {}
+            for order_type, result in results.items():
+                if isinstance(result, dict) and result.get("error"):
+                    continue
+                master_order_id = extract_master_order_id(result)
+                if master_order_id:
+                    rollback[order_type] = cancel_created_order(client, master_order_id)
+                else:
+                    rollback[order_type] = {
+                        "success": False,
+                        "error": "masterOrderId not found in successful leg result; manual review required",
+                        "manualActionRequired": True,
+                    }
+            results["rollback"] = rollback
+            results["error"] = "paired order failed; attempted rollback for any successfully created leg"
+            print(json.dumps(results, ensure_ascii=False, default=str), file=sys.stderr)
+            sys.exit(1)
 
         print(json.dumps(results, ensure_ascii=False, default=str))
 

@@ -34,3 +34,17 @@ Required flow:
 2. Do not pass secrets via CLI arguments.
 3. Do not commit secrets into files or repositories.
 4. Prefer local secret files with strict permissions for repeated setup.
+5. Use the default QuantumExecute client endpoint only.
+
+## Persistent and Paired Order Safety
+
+1. Scheduled and duration-based orders can continue after the chat interaction ends.
+2. Always record returned `masterOrderId` values and monitor order status after creation.
+3. `create_paired_order.py` attempts to cancel any successfully created leg if the other leg fails.
+4. If rollback cancellation fails or a returned result does not include a `masterOrderId`, stop and require manual review before any further trading action.
+
+## Local Report Safety
+
+1. Excel exports may contain trading history, fills, and account-related data.
+2. Write reports only to trusted local folders.
+3. Delete exported reports when they are no longer needed.
