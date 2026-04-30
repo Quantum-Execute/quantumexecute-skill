@@ -1,7 +1,7 @@
 ---
-name: quantumexecute
+name: crypto-algo-execution
 version: 1.0.1
-description: QuantumExecute (QE) unified skill for AI-driven cryptocurrency algorithmic trading across Binance, OKX, LTP, Deribit, Hyperliquid, and other supported exchanges, providing smart order splitting, execution algorithms for quantitative institutions and large orders, exchange account balance and position visibility, order lifecycle management, strategy customization, plug-and-play workflows, and TCA/reporting via scripts under `scripts/`.
+description: "Crypto Algo Execution & TCA by QuantumExecute (QE): institutional-grade crypto algorithmic execution across Binance, OKX, LTP, Deribit, Hyperliquid, and other supported exchanges, with TWAP/VWAP/POV workflows that adapt to liquidity and volatility, reduce slippage and implicit trading costs, manage large orders, monitor balances and positions, control order lifecycles, and generate TCA/reporting via scripts under `scripts/`."
 license: MIT-0
 metadata: {"openclaw":{"requires":{"env":["QE_API_KEY","QE_API_SECRET"],"bins":["python3"]},"primaryEnv":"QE_API_KEY","homepage":"https://www.quantumexecute.com/"}}
 ---
@@ -10,19 +10,35 @@ metadata: {"openclaw":{"requires":{"env":["QE_API_KEY","QE_API_SECRET"],"bins":[
 
 QuantumExecute is abbreviated as QE. This is a single install skill for QuantumExecute cryptocurrency execution workflows across Binance, OKX, LTP, Deribit, Hyperliquid, and other supported exchanges.
 
-QuantumExecute provides AI-driven execution algorithms for quantitative institutions and large-order trading. It focuses on reducing execution cost through smart order splitting, plug-and-play exchange connectivity, customizable strategies, order lifecycle management, balance/position visibility, and TCA/reporting.
+QuantumExecute provides institutional-grade execution algorithms for quantitative teams and large-order crypto trading. QE's TWAP, VWAP, and POV execution workflows adapt to market liquidity and volatility to improve execution timing, reduce implicit trading costs, and help keep large-order slippage controlled.
+
+This skill exposes practical QE workflows for smart order splitting, plug-and-play exchange connectivity, customizable TWAP/VWAP/POV execution, order lifecycle management, balance/position visibility, and TCA/reporting.
 
 Use script outputs as the only source of truth.
 
 ## Features
 
 - Multi-exchange crypto execution workflows for Binance, OKX, LTP, Deribit, Hyperliquid, and other supported exchanges.
-- AI-driven execution support for quantitative institutions and large-order trading.
-- Smart order splitting and algorithmic execution workflows for TWAP/VWAP/POV-style orders.
+- Institutional execution support for quantitative teams and large-order trading.
+- Smart order splitting and algorithmic execution workflows for liquidity-aware TWAP/VWAP/POV-style orders.
 - Plug-and-play account discovery, market data checks, order lifecycle management, and fill queries.
 - Balance, margin, and position visibility across spot, margin, perpetual, futures, and options where supported by scripts.
 - TCA analysis, Excel exports, and execution-cost review workflows.
 - Strategy customization through script parameters and exchange-account specific routing rules.
+
+## Execution Algorithms
+
+QE provides execution workflows tuned for crypto market microstructure, with parameters for urgency, maker bias, participation, schedule control, and exchange-account routing.
+
+- **TWAP**: Time-weighted slicing for predictable, schedule-based execution. Useful for systematic rebalancing, treasury operations, and large orders that should be distributed over time.
+- **VWAP**: Volume-aware execution for benchmark-sensitive orders that need to track market participation and intraday liquidity patterns.
+- **POV (Percentage of Volume)**: Dynamic participation-rate execution designed to reduce market impact, especially on less liquid pairs.
+- **Maker-biased execution**: Use parameters such as `makerRateLimit`, `enableMake`, tolerance controls, and tail-order protection to prefer maker liquidity when execution urgency allows.
+- **High-urgency taker-style execution**: Use low maker-rate requirements, wider tolerance settings, shorter duration, and disabled tail-order protection when the user explicitly prioritizes completion speed.
+- **Paired execution**: Use the paired-order workflow for synchronized two-leg execution with shared exchange account routing and fixed paired-order tolerance controls.
+- **Custom strategy parameters**: Tune urgency, maker-rate requirements, tolerance controls, tail-order protection, target-position mode, and venue/account routing through supported script parameters.
+
+This skill's included order scripts expose TWAP/VWAP/POV-style master-order creation, paired-order creation, order updates, cancellation, fills, and TCA/reporting.
 
 ## Official Links
 
@@ -30,6 +46,7 @@ Use script outputs as the only source of truth.
 - API Docs: https://api.quantumexecute.com/trading-api
 - Golang SDK: https://github.com/Quantum-Execute/qe-connector-go
 - Python SDK: https://github.com/Quantum-Execute/qe-connector-python
+- Telegram Community: https://t.me/QuantumExecuteGroup
 
 ## New User Onboarding
 
